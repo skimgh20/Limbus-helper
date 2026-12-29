@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.scrape/
+limbus-helper-settings.json
+limbus-helper-settings.json.bak
+*.tmp

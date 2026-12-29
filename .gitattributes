@@ -1,0 +1,3 @@
+# 데이터 JSON과 번들은 체크아웃 시에도 LF 줄바꿈을 유지한다.
+limbus_helper/data/limbus_data.json text eol=lf
+limbus_helper/data_bundle.py text eol=lf
