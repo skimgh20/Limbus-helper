@@ -17,7 +17,20 @@ from limbus_helper import validation  # noqa: E402
 DEFAULT_PATH = os.path.join(ROOT, "limbus_helper", "data", "limbus_data.json")
 
 
+def _force_utf8_stdio():
+    """출력을 파이프/파일로 넘길 때(영문 윈도우의 cp1252 등) 한글 print 가 깨지지 않게 한다."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError):
+            pass
+
+
 def main(argv=None):
+    _force_utf8_stdio()
     argv = sys.argv[1:] if argv is None else argv
     path = argv[0] if argv else DEFAULT_PATH
     try:
