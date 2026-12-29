@@ -116,7 +116,7 @@ limbus-helper/
 ├─ scripts/
 │  ├─ fetch_data.py            데이터 수집 스크립트(재현 가능)
 │  └─ validate_data.py         데이터 검증 CLI
-├─ tests/                      단위 테스트 131개 (tkinter/디스플레이 없으면 UI 1개 건너뜀)
+├─ tests/                      단위 테스트 132개 (tkinter/디스플레이 없으면 UI 클래스 건너뜀, .scrape 수집 캐시 없으면 관련 1개 건너뜀)
 ├─ .github/workflows/build-exe.yml
 └─ build_windows.bat
 ```
