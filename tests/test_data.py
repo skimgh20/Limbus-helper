@@ -62,15 +62,21 @@ class DataPayloadTest(unittest.TestCase):
                 for ing in alt["ingredients"]:
                     self.assertIn(ing, names, f"{recipe['result']} ← {ing}")
 
+    def test_special_miyoung_recipe_present(self):
+        # 한끼 더: haneuk에만 있는 특수 혼합 레시피 '달의 기억'
+        self.assertIn("달의 기억", {r["result"] for r in data.RECIPES})
+
     def test_limbustrack_60_recipes_all_present(self):
         # limbustrack 60개 결과 이름이 모두 레시피 목록에 있어야 한다.
-        with open(os.path.join(ROOT, ".scrape", "raw", "fusion_list.json"),
-                  encoding="utf-8") as f:
+        # .scrape/ 는 .gitignore 대상인 수집 캐시라 CI 체크아웃에는 없다 → 그때는 건너뛴다.
+        path = os.path.join(ROOT, ".scrape", "raw", "fusion_list.json")
+        if not os.path.exists(path):
+            self.skipTest("수집 캐시 .scrape/raw/fusion_list.json 없음 (저장소에 커밋하지 않는 파일)")
+        with open(path, encoding="utf-8") as f:
             fusion = json.load(f)
         results = {r["result"] for r in data.RECIPES}
         for item in fusion:
             self.assertIn(item["name"], results)
-        # 한끼 더: haneuk에만 있는 특수 혼합 레시피 '달의 기억'
         self.assertIn("달의 기억", results)
 
     def test_miyoung_mix_recipe_has_pool(self):
